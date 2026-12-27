@@ -1,3 +1,5 @@
+<!-- read this https://unix.stackexchange.com/questions/81998/understanding-of-diff-output -->
+
 # `diff`
 
 ## TLDR

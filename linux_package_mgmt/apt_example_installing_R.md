@@ -130,3 +130,12 @@ sudo apt install ./rstudio-2025.05.1-513-amd64.deb # make sure you put this ./
 [cran2deb4ubuntu_ppa]: https://launchpad.net/~c2d4u.team/+archive/ubuntu/c2d4u4.0+
 
 [rstudio_dl]: https://posit.co/download/rstudio-desktop/
+
+
+<!-- see if any of this is good -->
+
+<!-- Setting up R and RStudio on Ubuntu-based Linux systems -->
+<!-- https://pages.cms.hu-berlin.de/EOL/gcg_quantitative-methods/HowTo_r-on-ubuntu.html -->
+<!-- already read this, learned a little. all that is left to see is something about the devtools package -->
+<!-- "From time to time R packages will not work with the version of R you have installed. In case your R version is lower than required by the package, such issues can often be resolved by installing a previous release of the package. This can be achieved with ‘devtools'." -->
+<!-- but I can't see that this will be very useful -->
