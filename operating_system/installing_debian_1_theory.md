@@ -1,16 +1,57 @@
-# Installing Debian (Theory)
+# Installing Debian - Part 1: Theory
 
-This is a cut, pasted, chopped-up, and commented summary of the installation guide. If you want
-fidelity to the original, this is not the place!
+This is a cut, pasted, chopped-up, and commented summary of the Debian GNU/Linux Installation Guide
+from September 7, 2025 (Trixie). If you want fidelity to the original, this is not the place!
 
 **Dec 27, 2026**
 
 [This document][inst-guide_amd64_html] contains installation instructions for the Debian GNU/Linux
-13 system (codename “trixie”), for the 64-bit PC (“amd64”) architecture. It also contains pointers
+13 system (codename "trixie"), for the 64-bit PC ("amd64") architecture. It also contains pointers
 to more information and information on how to make the most of your new Debian system. 
 
 To obtain and install Debian, see the [installation information][inst_info] page and
 the [Installation Guide][inst_manual_landing_page]. 
+
+## What is a "CD image" anyway?
+
+[source][cd_image]
+
+[cd_image]: https://www.debian.org/CD/faq/#what-is
+
+A CD image is the exact representation of the data on a CD in a normal computer file ... In Debian,
+we use the term CD image as a common way to describe a range of things, many of which don't even
+fit on CD! The name is old, but it has stuck. We regularly build multiple different types of
+image:
+
+* Debian installer images in multiple sizes. These range from small CD-sized netinst images for
+  quick download up to large complete sets of images designed for DVD, Blu-Ray (BD) or Dual-Layer
+  Blu-Ray (DLBD) media.
+
+* Debian live images - live systems designed to be run directly from USB/CD/DVD without needing
+  installation. 
+
+In many cases, these installer and live images can often be written directly to USB flash drives
+with no CD involved; don't be put off by the name CD image!
+
+For a correctly written image, the .iso file must not appear on the media when you access it!
+Instead, you should see a number of files and directories (in the case of a Debian installer image,
+this includes a dists directory and a README.html file).
+
+The .iso format we use for our images is roughly comparable to a .zip file: It contains other files
+and directories, and only these will appear on the final USB/CD/DVD medium. Some archive programs
+allow you to unpack .iso files. Do not use this feature to create a USB/CD/DVD from the unpacked
+files! The resulting medium will fail to boot because the .iso format includes special information
+related to booting from the USB/CD/DVD, which is lost when you unpack the file. 
+
+See below on how to correctly write a CD/DVD image under Linux, Windows or Mac OS, or how to write
+an image to a USB flash drive.
+
+<!-- How to record a CD in linux -->
+<!-- https://www.debian.org/CD/faq/#record-unix -->
+
+<!-- How do I write a USB/CD/DVD/BD image to a USB flash drive under Linux? -->
+<!-- https://www.debian.org/CD/faq/#write-usb -->
+
 
 ## Steps for installing Debian GNU/Linux
 
@@ -201,6 +242,31 @@ Window System is not within the scope of this manual.
 [This website][debian_hardware_support] often contains useful information on configuring or using
 your hardware.
 
+### Finding Sources of Hardware Information
+
+[From Page 11, Chapter 3, *Before Installing Debian GNU/Linux*]
+
+In many cases, the installer will be able to automatically detect your hardware. But,
+still, **familiarize yourself with your hardware before the install**.
+
+`You should probably do all of the following, especially if you plan on getting rid of the native
+Apple OS, it later becomes difficult to get the exact info.`
+
+Hardware information can be gathered from:
+
+* The manuals that come with each piece of hardware.
+
+* The BIOS/UEFI setup screens of your computer. You can view these screens when you start your
+  computer by pressing a combination of keys. Check your manual for the combination. Often, it is
+  the Delete or the F2 key, but some manufacturers use other keys or key combinations. Usually upon
+  starting the computer there will be a message stating which key to press to enter the setup
+  screen.
+
+* System commands or tools in another operating system, including file manager displays. This source
+  is especially useful for information about RAM and hard drive memory.
+
+* Etc. 
+
 <!-- ≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈ -->
 
 This other website ...
@@ -221,10 +287,42 @@ Most pages refer to older (Intel-based) models. Installing Debian on current arm
 packages not distributed in the Debian archive. Powerpc is a supported architecture. m68k has not
 been supported since etch (2007), but packages still exist in unstable.
 
+<!-- ≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈ -->
+# Hardware Compatibility
+[From Page 12, Chapter 3, *Before Installing Debian GNU/Linux*]
+
+Drivers in Linux in most cases are not written for a certain "product" or "brand" from a specific
+manufacturer, but for a certain hardware/chipset. Many seemingly different products/brands are
+based on the same hardware design; it is not uncommon that chip manufacturers provide
+so-called "reference designs" for products based on their chips ... This has advantages and
+disadvantages: 
+
+* An advantage is that a driver for one chipset works with lots of different products from different
+  manufacturers, as long as their product is based on the same chipset.
+
+* The disadvantage is that it is not always easy to see which actual chipset is used in a certain
+  product/brand. Unfortunately sometimes device manufacturers change the hardware base of their
+  product without changing the product name or at least the product version number, so that when
+  having two items of the same brand/product name bought at different times, they can sometimes be
+  based on two different chipsets and therefore use two different drivers or there might be no
+  driver at all for one of them.
+
+## Find out which chipset is used
+
+For USB and PCI/PCI-Express/ExpressCard devices, a good way to find out on which chipset they are
+based is to look at their device IDs. All USB/PCI/PCI-Express/ExpressCard devices have so
+called "vendor" and "product" IDs, and the combination of these two is usually the same for any
+product based on the same chipset. On Linux systems, these IDs can be read with: 
+  
+* the `lsusb` command for USB devices
+
+* the `lspci -nn` command for PCI/PCI-Express/ExpressCard devices
+
+[See separate files for notes on how to use these commands]
 
 <!-- continue here -->
 <!-- ≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈ -->
-## Chapter 4. Obtaining System Installation Media
+# Obtaining System Installation Media
 
 By far the easiest way to install Debian GNU/Linux is from a set of official Debian installation
 images.
@@ -281,18 +379,37 @@ partition, e.g. /`de- v/sdb` and not `/dev/sdb1`. **Unmount** the USB stick (not
 the image:
 
 ```Bash
+
+# 1
+# When the USB stick is inserted, it will be mapped to a device named `/dev/sdX`, where the "X" is a
+# letter in the range a-z. You should be able to see to which device the USB stick was mapped by
+# running the command `lsblk` before and after inserting it. (To write to your stick, you may have
+# to turn off its write protection switch).
+lsblk
+
+# 2 UNMOUNT USB
+
+# 3
 cd path/to/folder/that/contains/image
 
-sudo cp debian-13.8.0-amd64-DVD-1.iso /dev/sda # This took a long time!!
+# 4
+sudo cp debian-13.8.0-amd64-DVD-1.iso /dev/sda # (i) .....
 
-sync # Even if a file copy appears finished, data may still be transferring in the background. 
-     # Running sync before unmounting or unplugging a USB drive prevents data corruption.
+# 5
+sync                                           # (ii) ....
+# Even if a file copy appears finished, data may still be transferring in the background. Running
+# sync before unmounting or unplugging a USB drive prevents data corruption.
+
+# (i): This took a very long time with usb stick 1, and a very short time with usb stick 2.
+# (ii): This took a very short time with usb stick 2, and a very long time with usb stick 1.
+# This difference in times was likely because usb stick 1 was newer and had a different technology
+
 ```
 
 Simply writing the installation image to USB like this should work fine for most users. For special
 needs there is this wiki page.
 
-## Debian installation media for USB, CD, DVD
+### Debian installation media for USB, CD, DVD
 
 <!-- If you simply want to install Debian and have an Internet connection on the target computer we recommend the Network Install media which is a smaller download. -->
 
@@ -300,7 +417,8 @@ On amd64 and arm64 architectures, all USB/CD/DVD images can be used on a USB sti
 
 https://www.debian.org/CD/
 
-If you read only one document before installing, read our Installation Howto, a quick walkthrough of the installation process. 
+If you read only one document before installing, read our Installation Howto, a quick walkthrough of
+the installation process. 
 
 https://www.debian.org/releases/stable/amd64/apa
 
