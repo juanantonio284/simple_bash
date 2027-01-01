@@ -3,7 +3,9 @@
 ## Clarification
 
 * `dpkg` is the package that really performs the installation, i.e. the low-level background
-  application
+  application. `dpkg` is the program that handles `.deb` files (binary packages), notably
+  extracting, analyzing, and unpacking them.   
+  
 * `apt-get` is a full-featured but simplified interface to `dpkg`
     - `apt-get` is likely a safer command for scripts
 * `apt` is a more user-friendly but slightly stripped-back version of `apt-get`
@@ -19,15 +21,18 @@ dependencies and conflicts.
 "APT" may refer to:
 
 * The Advanced Package Tool (or APT), the main command-line package manager for Debian and its
-  derivatives. It provides command-line tools for searching, managing and querying information
-  about packages, as well as low-level access to all features provided by the `libapt-pkg` and
-  `libapt-inst` libraries.
+  derivatives. 
+  
+    - APT is a group of programs that allows the execution of higher-level modifications to the
+      system: installing or removing a package (while keeping dependencies satisfied), updating and
+      upgrading the system, listing the available packages, etc. It provides command-line tools for
+      searching, managing and querying information about packages, as well as low-level access to
+      all features provided by the `libapt-pkg` and `libapt-inst` libraries.
 
 * The `apt` package, providing, among others, the `apt` management tool, a high-level command-line
   interface for better interactive usage. 
 
-For more detail, there's an interesting question/answer [here][stack_why_dpkg]
-
+For more detail, see [here][stack_why_dpkg] and [here][debian-handbook_sidebar_dpkg].
 
 <!-- ≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈***≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈ -->
 ## APT selected commands
@@ -128,8 +133,8 @@ sudo apt upgrade        # .... (iv)
 ```Bash
 
 # It might be better to use synaptic to have dependencies (somewhat) taken care of
-sudo apt update         # .... (i)
-apt list --upgradable   # .... (ii)
+sudo apt update
+apt list --upgradable
 sudo apt install --only-upgrade package1 package2 package3
 
 ```
@@ -347,33 +352,46 @@ sudo apt autoremove
 
 
 <!-- ≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈***≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈ -->
-## Further: data sources
+## Data sources
 
 The `apt` command also provides a way for you to edit the information stored about the repositories
 where apt searches for packages.
 
 The source list `/etc/apt/sources.list` and the files contained in the `/etc/apt/sources.list.d/`
-directory[^note_sources] are designed to support any number of active sources and a variety of
-source media. 
+directory are designed to support any number of active sources and a variety of source media. 
 
-Only edit this way if you know what you're doing. 
+Only edit this way if you know what you're doing. (Although sometimes you might be forced to if, for
+example, a fresh OS installation doesn't have these; which will be evident if apt can't do
+anything.)
+
 [Read the manual!][man_sources_list] and see [this simple tutorial][manage_repos] (steps 3 and 4).
+And probably read this for [Debian][Debian_SourcesList]
+
+### Two different ways of opening the sources list text file (i.e. the "`/etc/apt/sources.list`" file)
 
 ```Bash
 
-sudo apt edit-sources # opens /etc/apt/sources.list file in terminal
-subl -n /etc/apt/sources.list # opens the file in sublime text editor
-open /etc/apt/sources.list.d # open the directory
+# 1. Open file in terminal
+sudo apt edit-sources 
+
+# 2. Open the file in Sublime Text editor (preferred)
+subl -n /etc/apt/sources.list
 
 ```
 
 If you double click the file `/etc/apt/sources.list` on Ubuntu, it opens a graphical `Software &
-Update` settings interface. 
-If you type `open /etc/apt/sources.list` in the terminal it will also open the graphical interface.
+Update` settings interface. If you type `open /etc/apt/sources.list` in the terminal it will also
+open the graphical interface.
 
+### Open the directory
 
-[^note_sources]: The `/etc/apt/sources.list.d` directory provides a way to add `sources.list` entries in separate files (probably because all in one file becomes unmanageable).
+The `/etc/apt/sources.list.d` directory provides a way to add `sources.list` entries in separate files (probably because all in one file becomes unmanageable).
 
+```Bash
+
+open /etc/apt/sources.list.d # open the directory
+
+```
 
 ### Example: a forced reinstallation
 
@@ -495,8 +513,6 @@ subl /var/log/apt/term.log
 
 <!-- ≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈ -->
 <!-- ≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈ -->
-<!-- ≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈ -->
-<!-- ≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈ -->
 ## References
 
 * [man apt](https://manpages.ubuntu.com/manpages/xenial/man8/apt.8.html)
@@ -510,9 +526,14 @@ subl /var/log/apt/term.log
 <!-- linked inside text -->
 
 [Scribus]: https://www.scribus.net/
+
 [apt_interface]: https://www.debian.org/doc/manuals/apt-guide/ch4.en.html
 [man_sources_list]: https://manpages.ubuntu.com/manpages/xenial/man5/sources.list.5.html
+[Debian_SourcesList]: https://wiki.debian.org/SourcesList
+
 [manage_repos]: https://jumpcloud.com/blog/how-to-manage-apt-repositories-debian-ubuntu
 [installed_history]: https://www.linuxuprising.com/2019/01/how-to-show-history-of-installed.html
+
 [sample_inst]: https://signal.org/download/linux/
 [stack_why_dpkg]: https://askubuntu.com/questions/1473619/so-why-do-people-still-use-dpkg-when-there-is-apt
+[debian-handbook_sidebar_dpkg]: https://debian-handbook.info/browse/stable/packaging-system.html#sidebar.dpkg-apt-ar

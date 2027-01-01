@@ -51,7 +51,8 @@ an image to a USB flash drive.
 
 <!-- How do I write a USB/CD/DVD/BD image to a USB flash drive under Linux? -->
 <!-- https://www.debian.org/CD/faq/#write-usb -->
-
+<!-- The instructions in the link above aren't great, better to see the text below. But the link -->
+<!-- is kept because in introduces the dd command which might be good to study later. -->
 
 ## Steps for installing Debian GNU/Linux
 
@@ -437,6 +438,6 @@ https://www.debian.org/releases/stable/amd64/apa
 
 [^build_version]: build version of this manual: 20250803+deb13u1
 
-[^note_firmware]: But under certain conditons, drivers will be "available as a separate package from the non-free-firmware section of the archive". Not sure what "archive" is (a separate thing or part of the installation image).
+[^note_firmware]: But under certain conditions, drivers will be "available as a separate package from the non-free-firmware section of the archive". Not sure what "archive" is (a separate thing or part of the installation image).
 
 [^note_partition]: (Some background about setting up the partitions for your Debian system is explained in *Appendix C, Partitioning for Debian*.)
