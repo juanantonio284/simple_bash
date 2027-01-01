@@ -123,6 +123,17 @@ sudo apt upgrade        # .... (iv)
 
 ```
 
+### TLDR 3 - Update only a few packages
+
+```Bash
+
+# It might be better to use synaptic to have dependencies (somewhat) taken care of
+sudo apt update         # .... (i)
+apt list --upgradable   # .... (ii)
+sudo apt install --only-upgrade package1 package2 package3
+
+```
+
 ### Theory
 
 `apt` provides a simple way to install packages from the command line.

@@ -1,20 +1,20 @@
 # Using `lsusb`
 
 `lsusb` is a utility for displaying information about USB buses in the system and the devices
-connected to them. It uses udev's hardware data‐ base to associate a full human-readable name to
+connected to them. It uses udev's hardware database to associate a full human-readable name to
 the vendor ID and the product ID.
 
 * `-v`, `--verbose`: Tells `lsusb` to be verbose and display detailed information about the devices
   shown. This includes configuration descriptors for the device's current speed. Class descriptors
   will be shown, when available, for USB device classes including hub, audio, HID, communications,
-  and chipcard. Can be used with the -t option.
+  and chipcard
           
 * `-t`, `--tree`: Tells `lsusb` to dump the physical USB device hierarchy as a tree. Verbosity can
-  be increased twice like `lsusb --verbose --tree --verbose`.
+  be increased twice like `lsusb --verbose --tree --verbose`
 
 ## Option 1
 
-Quick information with names of devices
+Basic information with names of devices
 
 ```Console
 
@@ -31,6 +31,8 @@ Bus 003 Device 001: ID 1d6b:0002 Linux Foundation 2.0 root hub
 Bus 004 Device 001: ID 1d6b:0003 Linux Foundation 3.0 root hub
 
 ```
+
+Here `1d6b` is the vendor ID and `0002` is the product ID.
 
 ## Option 2
 
@@ -108,7 +110,6 @@ $ lsusb --verbose
 
 # ...
 # ...
-
 Bus 001 Device 009: ID 047d:1022 Kensington Orbit Optical
 Device Descriptor:
   bLength                18
@@ -166,7 +167,6 @@ Device Descriptor:
           Usage Type               Data
         wMaxPacketSize     0x0003  1x 3 bytes
         bInterval              10
-
 # etc.
 
 ```
